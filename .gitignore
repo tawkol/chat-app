@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# OS / misc
+.DS_Store
+*.pem
+
+# Env files (never commit)
+.env
+.env.*
+!.env.example   # Keep example envs for setup
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Build
+build/
+dist/
+
+# Coverage / testing
+coverage/
+
+# Prisma generated
+generated/prisma/
+/server/prisma/migrations/*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Uploads (keep folder with .gitkeep)
+server/uploads/
+!server/upload/.gitkeep
