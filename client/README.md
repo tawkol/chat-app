@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chat App Client
 
-## Getting Started
+Frontend for the Chat App - built with Next.js 15 and Socket.io client.
 
-First, run the development server:
+## Features
+
+- Modern UI with ShadCN UI components
+- Real-time messaging with Socket.io
+- Image upload functionality
+- User authentication
+- Responsive design
+- Typing indicators and online status
+
+## Quick Start
+
+1. **Install dependencies**
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Set up environment variables**
+   Create a `.env.local` file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Start the development server**
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Build for production**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm build
+pnpm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+client/
+├── app/               # App router pages
+│   ├── (auth)/       # Authentication pages
+│   ├── conversations/ # Chat conversation pages
+│   └── layout.tsx    # Root layout
+├── components/        # React components
+│   ├── auth/         # Authentication components
+│   ├── chat/         # Chat interface components
+│   ├── ui/           # ShadCN UI components
+│   └── providers.tsx # Context providers
+├── context/          # React contexts
+│   ├── AuthContext.tsx
+│   └── SocketContext.tsx
+├── hooks/            # Custom React hooks
+│   ├── useAuth.ts
+│   └── useSocket.ts
+├── lib/              # Utility functions
+└── public/           # Static assets
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Key Components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Authentication
+
+- Login and registration pages
+- Protected routes with middleware
+- JWT token handling
+
+### Chat Interface
+
+- Conversation list
+- Message threads
+- Message input with image upload
+- Real-time typing indicators
+- Online/offline status
+
+### Socket.io Integration
+
+- Real-time message delivery
+- Typing indicators
+- Online status updates
+
+## API Integration
+
+The frontend communicates with the backend through:
+
+- RESTful API calls for non-real-time operations
+- Socket.io for real-time events
+
+## Styling
+
+- TailwindCSS for utility-first styling
+- ShadCN UI for accessible, customizable components
+- Responsive design for mobile and desktop
+
+## Development
+
+### Available Scripts
+
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint
+- `pnpm test` - Run tests (if configured)
+
+## License
+
+MIT

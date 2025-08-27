@@ -43,5 +43,5 @@ generated/prisma/
 next-env.d.ts
 
 # Uploads (keep folder with .gitkeep)
-server/uploads/
 !server/upload/.gitkeep
+server/uploads/
